@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+        background-color:lawngreen; 
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        color: white;
+        padding: 150px;
+     
+        }
+        .sec-1{
+            background-color: white;
+            color: black;
+            justify-self: center;
+            text-align: center;
+            padding: 40px 40px;
+            border-radius: 8px;
+            border: 2px double black;
+            h2{
+                padding-bottom: 10px;
+                font-size: 33px;
+            }
+            h3{
+                padding-bottom: 10px;
+                font: 600 30px black; 
+            }
+            #input{
+                width: 100px;
+                height: 50px;
+                padding: 20px;
+                color: black;
+                font-size: 20px;
+                font-weight: 600;
+                border: 2px solid black;
+                border-radius: 7px;
+                
+            }
+            #guess{
+                font-size: 23px;
+                color: black;
+                background-color: lawngreen;
+                border: none;
+                border-radius: 7px;
+                padding: 15px 20px;
+            }
+            #message{
+                font-size: medium;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-weight: 600;
+                font-style: italic;
+            }
+          
+            
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sec-1">
+        <div class="message">
+              <h2>Guess a number between 1- 100</h2>
+        <h3>Enter a number below</h3>
+        </div>
+      
+        <div style="padding-bottom: 10px;">
+            <input type="number" id="input" >
+        </div>
+        <div>
+            <button id="guess" onclick="myNumber()">Guess</button>
+        </div>
+        <div>
+            <h3 id="point">Point = 0</h3>
+            <p id="message"> </p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+<script>
+    let secretNumber = Math.round(Math.random() * 100) ;
+    console.log(secretNumber);
+    
+    let point = 0;
+
+    function myNumber() {
+        let input = document.getElementById("input");
+        let message = document.getElementById("message");
+        let pointText = document.getElementById("point");
+        let guess = Number(input.value);
+
+        
+
+        if (guess === secretNumber) {
+            point++;
+            message.textContent = "Correct! You guessed the number.";
+            message.style.color = "green";
+            pointText.textContent = "Point = " + point;
+            secretNumber = Math.round(Math.random() * 100);
+            console.log( secretNumber);
+            
+            input.value = "";
+        } else if (guess > secretNumber) {
+            message.textContent = " I trust you, do better think small.";
+            message.style.color = "orange";
+        } else {
+            message.textContent = "Try again, think big you gut this.";
+            message.style.color = "orange";
+        }
+
+        input.focus();
+    }
+</script>
